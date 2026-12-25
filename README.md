@@ -1,89 +1,73 @@
 # OBD-II-CAN-Gateway
 Design and development of an ESP32-based OBD-II CAN Gateway using KiCad, featuring automotive power protection, CAN bus communication, and wireless connectivity.
 
-OBD-II CAN Gateway
+# OBD-II CAN Gateway
 
-ESP32-Based Automotive CAN-to-Wi-Fi Gateway
+**ESP32-based automotive CAN-to-Wi-Fi gateway, designed in KiCad**
 
-1. Project Overview
+## 1. Project Overview
 
-This project focuses on the design and development of an OBD-II CAN Gateway PCB using KiCad.
+This board connects to a vehicle's OBD-II diagnostic port, reads data from the CAN bus, processes it on an ESP32-S3, and is designed to make it available to a mobile phone over Wi-Fi through an ESP32-C5.
 
-The device connects to a vehicle through its OBD-II diagnostic port, retrieves vehicle data through the CAN bus, processes the data using an ESP32-S3, and makes the information available on a mobile phone through Wi-Fi using an ESP32-C5.
+## 2. System Architecture
 
-The main objective is to enable wireless access to vehicle diagnostic and CAN data through a mobile device.
+```
+Vehicle OBD-II → CAN transceiver → ESP32-S3 ←SPI→ ESP32-C5 ~Wi-Fi~ Phone
+```
 
-2. System Architecture
+**ESP32-S3-MINI-1U (main processor)**
 
-The system uses two ESP32 modules, each with a dedicated responsibility.
+- Receives vehicle data through the CAN transceiver
+- Processes CAN data and runs the application logic
+- Communicates with the ESP32-C5 over SPI
 
-ESP32-S3-MINI-1U – Main Processor
+**ESP32-C5 (Wi-Fi coprocessor)**
 
-- Acts as the primary controller of the system.
-- Receives vehicle data through the CAN transceiver.
-- Processes and manages the received CAN data.
-- Handles the main application logic.
-- Communicates with the ESP32-C5 through SPI.
+- Provides dual-band Wi-Fi
+- Sends the processed data to a mobile phone
 
-ESP32-C5 – Wi-Fi Coprocessor
+The two chips are intended to use the ESP-Hosted architecture over SPI, with the S3 as host and the C5 as coprocessor.
 
-- Provides dual-band Wi-Fi connectivity.
-- Receives processed data from the ESP32-S3.
-- Establishes wireless communication for data access.
-- Enables vehicle data to be viewed on a mobile phone.
+## 3. Hardware Components
 
-Communication Interface
+| Component | Function |
+|---|---|
+| ESP32-S3-MINI-1U | Main processor |
+| ESP32-C5 | Dual-band Wi-Fi |
+| TJA1042 | CAN transceiver |
+| NUP2105L | CAN bus protection |
+| SMCJ26CA | Transient voltage protection |
+| OBD-II connector | Vehicle interface |
+| Power regulation circuit | Stable supply |
+| BOOT and RESET switches | Programming and control |
 
-The ESP32-S3 and ESP32-C5 communicate through SPI using the ESP-Hosted architecture, with the S3 acting as the host and the C5 as the wireless coprocessor.
+## 4. Repository Contents
 
-3. Hardware Components
+- KiCad schematic (`.kicad_sch`)
+- KiCad PCB layout (`.kicad_pcb`)
+- Engineering Design Document
+- Bill of Materials (BOM)
 
-Component| Function
-ESP32-S3-MINI-1U| Main processor
-ESP32-C5| Dual-band Wi-Fi connectivity
-TJA1042| CAN bus transceiver
-NUP2105L| CAN bus protection
-SMCJ26CA| Transient voltage protection
-OBD-II connector| Vehicle interface
-Power regulation circuit| Stable supply for the electronics
-BOOT and RESET switches| Programming and control
+## 5. Project Status
 
-4. Key Features
+Schematic and PCB layout prepared. Manufacturing, firmware and functional testing are not yet done.
 
-- OBD-II vehicle interface.
-- CAN bus data acquisition.
-- ESP32-S3-based data processing.
-- ESP32-C5-based dual-band Wi-Fi connectivity.
-- Wireless vehicle data access from a mobile phone.
-- Automotive power input and protection circuitry.
-- Custom schematic and PCB designed using KiCad.
+## 6. Future Work
 
-5. Design Tools
+- PCB manufacturing and assembly
+- Power supply testing
+- CAN communication validation
+- ESP32-S3 firmware development
+- ESP32-C5 Wi-Fi integration
+- Mobile data visualization
+- Full system testing
 
-- KiCad – Schematic capture and PCB layout.
-- Electronic component datasheets – Component selection and verification.
+## 7. Project Objective
 
-6. Repository Contents
+To develop a compact automotive CAN gateway capable of collecting vehicle diagnostic data through the OBD-II interface, processing it using the ESP-S3, and making the information wirelessly accessible on a mobile phone through the ESP32-S5.
 
-- KiCad schematic files.
-- KiCad PCB layout files.
-- Engineering Design Document.
-- Bill of Materials (BOM).
+## Project Domain
 
-7. Project Status
+Embedded systems| Automotive Electronics| CAN Communication| PCB Design| Wireless Connectivity. 
 
-Schematic and PCB design completed. Hardware manufacturing, firmware integration and functional validation are separate stages.
-
-8. Future Work
-
-- PCB manufacturing and assembly.
-- Power supply testing.
-- CAN communication validation.
-- ESP32-S3 firmware development.
-- ESP32-C5 Wi-Fi integration.
-- Mobile phone data visualization.
-- Complete hardware and system testing.
-
-9. Project Objective
-
-To develop a compact automotive gateway that collects vehicle data through the OBD-II CAN interface, processes it using the ESP32-S3, and makes the information accessible wirelessly on a mobile phone through the ESP32-C5.
+## Design Tool : KiCad
